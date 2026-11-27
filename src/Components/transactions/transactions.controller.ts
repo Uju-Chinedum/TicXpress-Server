@@ -21,7 +21,7 @@ import { PaystackCallbackDto, PaystackWebhookDto } from './dto/paystack.dto';
 import { BadRequestException } from '../../common/exceptions';
 import { PAYSTACK_WEBHOOK_SIGNATURE_KEY } from '../global/constants';
 
-@Controller('api/v1/transactions')
+@Controller({ path: 'transactions', version: '1' })
 export class TransactionsController {
   constructor(private readonly transactionsService: TransactionsService) {}
 

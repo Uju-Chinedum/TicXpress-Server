@@ -1,6 +1,6 @@
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './Components/app/app.module';
-import { ValidationPipe } from '@nestjs/common';
+import { ValidationPipe, VersioningType } from '@nestjs/common';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { GlobalExceptionFilter } from './common/filters/';
 import { ConfigModule, ConfigService } from '@nestjs/config';
@@ -9,9 +9,12 @@ import { GlobalService } from './Components/global/global.service';
 ConfigModule.forRoot();
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create(AppModule, { rawBody: true });
+  app.setGlobalPrefix('api');
+  app.enableVersioning({ type: VersioningType.URI });
+
   const configService = app.get(ConfigService);
-  const globalService = app.get(GlobalService)
+  const globalService = app.get(GlobalService);
 
   app.useGlobalPipes(new ValidationPipe());
   app.useGlobalFilters(new GlobalExceptionFilter(globalService));
@@ -29,7 +32,7 @@ async function bootstrap() {
     .build();
 
   const document = SwaggerModule.createDocument(app, config);
-  SwaggerModule.setup('api/v1', app, document);
+  SwaggerModule.setup('docs', app, document);
 
   const port = configService.get<number>('PORT') ?? 3000;
 

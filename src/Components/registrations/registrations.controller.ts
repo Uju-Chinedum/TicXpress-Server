@@ -12,7 +12,7 @@ import {
 import { RegistrationsService } from './registrations.service';
 import { CreateRegistrationDto } from './dto/create-registration.dto';
 
-@Controller('api/v1/registrations')
+@Controller({ path: 'registrations', version: '1' })
 export class RegistrationsController {
   constructor(private readonly registrationsService: RegistrationsService) {}
 

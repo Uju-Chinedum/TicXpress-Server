@@ -21,7 +21,7 @@ import { PaginationDto } from '../global/dto';
 import { UpdateTicketDto } from './dto/update-ticket.dto';
 import { CloudinaryService } from '../cloudinary/cloudinary.service';
 
-@Controller('api/v1/events')
+@Controller({ path: 'events', version: '1' })
 export class EventsController {
   constructor(
     private readonly eventsService: EventsService,

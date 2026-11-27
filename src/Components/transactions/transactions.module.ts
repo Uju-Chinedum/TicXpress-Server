@@ -7,13 +7,15 @@ import { Event } from '../events/entities/event.entity';
 import { Registration } from '../registrations/entities/registration.entity';
 import { EmailService } from '../../common/utils';
 import { Ticket } from '../events/entities/ticket.entity';
+import { TransactionsControllerV2 } from './v2/transactions.controller';
+import { TransactionsServiceV2 } from './v2/transactions.service';
 
 @Module({
-  controllers: [TransactionsController],
-  providers: [TransactionsService, EmailService],
+  controllers: [TransactionsController, TransactionsControllerV2],
+  providers: [TransactionsService, EmailService, TransactionsServiceV2],
   imports: [
     SequelizeModule.forFeature([Transaction, Event, Registration, Ticket]),
   ],
-  exports: [TransactionsService],
+  exports: [TransactionsService, TransactionsServiceV2],
 })
 export class TransactionsModule {}

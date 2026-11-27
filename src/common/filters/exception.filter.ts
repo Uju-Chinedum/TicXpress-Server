@@ -69,7 +69,7 @@ export class GlobalExceptionFilter implements ExceptionFilter {
     }
 
     if (axios.isAxiosError(exception) && exception.response) {
-      console.log(exception.response.data)
+      console.log(exception.response.data);
       // status = HttpStatus.BAD_REQUEST;
       // name = 'API Error';
       // message = exception.response.data.errors[0];
@@ -90,7 +90,7 @@ export class GlobalExceptionFilter implements ExceptionFilter {
       message,
       timestamp: new Date().toISOString(),
     };
-    const error = errorResponse(errorData, status)
+    const error = errorResponse(errorData, status);
 
     response.status(status).json(error);
   }
